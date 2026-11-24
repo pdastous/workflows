@@ -2,29 +2,47 @@ name: Surveillance Options RBC
 
 on:
   schedule:
-    # Exécution du lundi au vendredi à 10h30 et 14h30 (heures de Montréal / Toronto)
-    # 14h30 UTC = 10h30 HAE / 18h30 UTC = 14h30 HAE
-    - cron: '30 14,18 * * 1-5'
-  workflow_dispatch: # Bouton d'exécution manuelle
+    # Couvre 10h30 et 14h30 en été (HAE) ET en hiver (HNE)
+    - cron: '28 14,15,18,19 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check-options:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
+      - name: Vérifier l'heure locale (Montréal/Toronto)
+        id: tz_check
+        run: |
+          HOUR=$(TZ="America/Toronto" date +%H)
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || "$HOUR" == "10" || "$HOUR" == "14" ]]; then
+            echo "should_run=true" >> $GITHUB_OUTPUT
+          else
+            echo "should_run=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Récupérer le code
+        if: steps.tz_check.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
       - name: Configurer Python
+        if: steps.tz_check.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
 
       - name: Installer les dépendances
+        if: steps.tz_check.outputs.should_run == 'true'
         run: pip install -r requirements.txt
 
       - name: Exécuter la surveillance
+        if: steps.tz_check.outputs.should_run == 'true'
         env:
           NTFY_COV: ${{ secrets.NTFY_COV }}
+          TZ: America/Toronto
         run: python monitor.py
