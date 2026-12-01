@@ -38,5 +38,13 @@
     "contracts": 10,
     "ex_div": "2026-12-26",
     "div_amount": 1.32
+  },
+    {
+    "ticker": "PEY.TO",
+    "strike": 26,
+    "expiry": "2026-12-18",
+    "contracts": 87,
+    "ex_div": "2027-1-30",
+    "div_amount": .39
   }
 ]
