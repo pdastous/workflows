@@ -2,18 +2,10 @@
   {
     "ticker": "RY.TO",
     "strike": 280,
-    "expiry": "2026-12-18",
+    "expiry": "2027-01-15",
     "contracts": 7,
     "ex_div": "2027-01-26",
     "div_amount": 1.76
-  },
-    {
-    "ticker": "CPX.TO",
-    "strike": 68,
-    "expiry": "2026-12-18",
-    "contracts": 28,
-    "ex_div": "2026-12-30",
-    "div_amount": 0.7
   },
     {
     "ticker": "GEI.TO",
