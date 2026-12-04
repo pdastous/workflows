@@ -1,9 +1,7 @@
-name: Surveillance Options RBC
-
 on:
   schedule:
-    # Couvre 10h30 et 14h30 en été (HAE) ET en hiver (HNE)
-    - cron: '28 14,15,18,19 * * 1-5'
+    - cron: '28 14,18 * * 1-5' # Été (HAE, UTC-4) -> 10h28 et 14h28
+    - cron: '28 15,19 * * 1-5' # Hiver (HNE, UTC-5) -> 10h28 et 14h28
   workflow_dispatch:
 
 permissions:
@@ -15,14 +13,20 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Vérifier l'heure locale (Montréal/Toronto)
+      - name: Vérifier saison HAE / HNE
         id: tz_check
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          HOUR=$(TZ="America/Toronto" date +%H)
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || "$HOUR" == "10" || "$HOUR" == "14" ]]; then
-            echo "should_run=true" >> $GITHUB_OUTPUT
+          OFFSET=$(TZ="America/Toronto" date +%z)
+          echo "Déclencheur: $GITHUB_EVENT_NAME | Cron: $SCHEDULE | Offset actuel: $OFFSET"
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]] || \
+             [[ "$OFFSET" == "-0400" && "$SCHEDULE" == "28 14,18 * * 1-5" ]] || \
+             [[ "$OFFSET" == "-0500" && "$SCHEDULE" == "28 15,19 * * 1-5" ]]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
-            echo "should_run=false" >> $GITHUB_OUTPUT
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Récupérer le code
