@@ -1,42 +1,10 @@
 [
-  {
-    "ticker": "RY.TO",
-    "strike": 280,
-    "expiry": "2027-01-15",
-    "contracts": 7,
-    "ex_div": "2027-01-26",
-    "div_amount": 1.76
-  },
-    {
-    "ticker": "GEI.TO",
-    "strike": 34,
-    "expiry": "2026-12-18",
-    "contracts": 36,
-    "ex_div": "2026-12-30",
-    "div_amount": 0.45
-  },
     {
     "ticker": "FTS.TO",
-    "strike": 86,
-    "expiry": "2026-12-18",
+    "strike": 85,
+    "expiry": "2027-01-29",
     "contracts": 25,
     "ex_div": "2027-02-17",
     "div_amount": 0.67
-  },
-    {
-    "ticker": "NA.TO",
-    "strike": 210,
-    "expiry": "2026-12-18",
-    "contracts": 10,
-    "ex_div": "2026-12-26",
-    "div_amount": 1.32
-  },
-    {
-    "ticker": "PEY.TO",
-    "strike": 26,
-    "expiry": "2026-12-18",
-    "contracts": 87,
-    "ex_div": "2027-1-30",
-    "div_amount": 0.39
   }
 ]
