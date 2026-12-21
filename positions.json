@@ -11,7 +11,7 @@
     "ticker": "ENB.TO",
     "strike": 70,
     "expiry": "2027-01-29",
-    "contracts": 16,
+    "contracts": 29,
     "ex_div": "2027-03-13",
     "div_amount": 1.0
   }
