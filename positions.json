@@ -22,5 +22,13 @@
     "contracts": 10,
     "ex_div": "2026-12-29",
     "div_amount": 1.43
+  },
+    {
+    "ticker": "T.TO",
+    "strike": 14.5,
+    "expiry": "2027-01-29",
+    "contracts": 116,
+    "ex_div": "2027-02-27",
+    "div_amount": 0.19
   }
 ]
