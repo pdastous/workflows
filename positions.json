@@ -30,5 +30,21 @@
     "contracts": 116,
     "ex_div": "2027-02-27",
     "div_amount": 0.19
+  },
+    {
+    "ticker": "RY.TO",
+    "strike": 265,
+    "expiry": "2027-01-29",
+    "contracts": 8,
+    "ex_div": "2027-01-26",
+    "div_amount": 0.55
+  },
+    {
+    "ticker": "CNQ.TO",
+    "strike": 68,
+    "expiry": "2027-01-29",
+    "contracts": 30,
+    "ex_div": "2027-03-15",
+    "div_amount": 0.62
   }
 ]
